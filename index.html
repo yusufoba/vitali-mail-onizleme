@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Vitali Home mailleri: HTML test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 -apple-system,Helvetica,Arial,sans-serif;background:#e9e6e1;color:#2a2522;display:flex;height:100vh}
+nav{width:250px;background:#fff;border-right:1px solid #d8d3cc;padding:16px;overflow:auto;flex:none}
+nav h1{font-size:15px;margin:0 0 12px}nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on{background:#ede3f1;font-weight:600}nav .bar{display:flex;gap:6px;margin:0 0 14px}nav .bar button{text-align:center;border:1px solid #cfc8c0;width:auto;flex:1}nav .bar button.on{background:#834e98;color:#fff;border-color:#834e98}
+main{flex:1;overflow:auto;padding:24px;display:flex;justify-content:center}
+iframe{border:0;background:#fff;box-shadow:0 2px 24px rgba(0,0,0,.15);height:calc(100vh - 48px);flex:none}
+.hint{font-size:12px;color:#7a726a;margin-top:14px}
+</style></head><body>
+<nav><h1>Vitali Home mailleri</h1>
+<div class="bar"><button id="bd" class="on" onclick="setW(640)">Masaüstü</button><button id="bm" onclick="setW(390)">Mobil</button></div>
+<button class="m" data-h="mail-01-yil-sonu-kampanyasi.html" onclick="open_('mail-01-yil-sonu-kampanyasi.html',this)">01 ÇILGIN YIL SONU KAMPANYASI</button>
+<button class="m" data-h="mail-02-hos-geldin.html" onclick="open_('mail-02-hos-geldin.html',this)">02 HOŞ GELDİN</button>
+<button class="m" data-h="mail-03-ilham-al.html" onclick="open_('mail-03-ilham-al.html',this)">03 İLHAM AL</button>
+<button class="m" data-h="mail-04-en-cok-sevilenler.html" onclick="open_('mail-04-en-cok-sevilenler.html',this)">04 EN ÇOK SEVİLENLER</button>
+<button class="m" data-h="mail-05-hali-secme-rehberi.html" onclick="open_('mail-05-hali-secme-rehberi.html',this)">05 HALI SEÇME REHBERİ</button>
+<button class="m" data-h="mail-06-yarim-kalan-siparis.html" onclick="open_('mail-06-yarim-kalan-siparis.html',this)">06 YARIM KALAN SİPARİŞ</button>
+<button class="m" data-h="mail-07-sepette-kalanlar.html" onclick="open_('mail-07-sepette-kalanlar.html',this)">07 SEPETTE KALANLAR</button>
+<button class="m" data-h="mail-08-aklinizda-kalanlar.html" onclick="open_('mail-08-aklinizda-kalanlar.html',this)">08 AKLINIZDA KALANLAR</button>
+<button class="m" data-h="mail-09-ilk-alisverise-tesekkur.html" onclick="open_('mail-09-ilk-alisverise-tesekkur.html',this)">09 İLK ALIŞVERİŞE TEŞEKKÜR</button>
+<button class="m" data-h="mail-10-musteri-deneyimi.html" onclick="open_('mail-10-musteri-deneyimi.html',this)">10 MÜŞTERİ DENEYİMİ</button>
+<button class="m" data-h="mail-11-yeniden-alisveris.html" onclick="open_('mail-11-yeniden-alisveris.html',this)">11 YENİDEN ALIŞVERİŞ</button>
+
+<div class="hint">Karanlık mod, Outlook ve Gmail görünümü bu sayfada test edilemez; gerçek test maili gerekir.</div></nav>
+<main><iframe id="f" width="640"></iframe></main>
+<script>
+var f=document.getElementById('f');
+function open_(h,b){f.src=h;document.querySelectorAll('nav .m').forEach(function(x){x.classList.remove('on')});b.classList.add('on');location.hash=h}
+function setW(w){f.width=w;document.getElementById('bd').classList.toggle('on',w>500);document.getElementById('bm').classList.toggle('on',w<=500)}
+var first=document.querySelector('nav .m');var h=location.hash.slice(1);var t=h&&document.querySelector('nav .m[data-h="'+h+'"]');(t||first).click();
+</script></body></html>
